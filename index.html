@@ -1,0 +1,481 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f4f5f7;--surf:#fff;--surf2:#eef0f3;
+  --border:#dde0e6;--border2:#c8cdd6;
+  --text:#1c2230;--text2:#4a5368;--text3:#8a90a0;
+  --accent:#1a3a5c;--accent-light:#e6eef7;
+  --accent2:#1d6fa4;
+  --green:#0f4a2a;--green-light:#e2f2e8;
+  --red:#6a1a1a;--red-light:#faeaea;
+  --amber:#7a4a00;--amber-light:#fdf3e0;
+  --tag-mfg:#0f3d2a;--tag-mfg-bg:#d4eddf;
+  --tag-other:#3a2a0a;--tag-other-bg:#f5edd6;
+  --mono:'IBM Plex Mono',monospace;--r:6px;--rl:10px;
+}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;}
+.hdr{background:var(--accent);color:#fff;padding:0;}
+.hdr-top{padding:14px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.hdr-brand{display:flex;flex-direction:column;gap:2px;}
+.hdr-title{font-size:16px;font-weight:700;letter-spacing:.01em;}
+.hdr-sub{font-size:11px;opacity:.6;}
+.hdr-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:5px 12px;font-size:11px;text-align:center;line-height:1.4;}
+.hdr-badge strong{display:block;font-size:13px;font-weight:600;}
+.hdr-tagline{background:rgba(0,0,0,.15);padding:8px 20px;font-size:11px;opacity:.8;border-top:1px solid rgba(255,255,255,.08);}
+.howto-bar{background:var(--accent2);color:#fff;}
+.howto-toggle{width:100%;background:none;border:none;color:#fff;padding:9px 20px;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:inherit;}
+.howto-toggle:hover{background:rgba(0,0,0,.1);}
+.howto-body{display:none;padding:14px 20px 16px;background:#1a4a70;border-top:1px solid rgba(255,255,255,.1);}
+.howto-body.open{display:block;}
+.howto-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+.howto-step{background:rgba(255,255,255,.08);border-radius:var(--r);padding:8px 10px;display:flex;gap:8px;align-items:flex-start;}
+.step-num{background:rgba(255,255,255,.2);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.step-text{font-size:11px;color:rgba(255,255,255,.9);line-height:1.4;}
+.step-text a{color:#7ec8f0;text-decoration:none;}
+.step-text a:hover{text-decoration:underline;}
+.howto-note{margin-top:10px;background:rgba(255,200,50,.1);border:1px solid rgba(255,200,50,.2);border-radius:var(--r);padding:7px 10px;font-size:11px;color:rgba(255,255,255,.8);}
+.layout{display:flex;}
+.sidebar{width:220px;min-width:220px;background:var(--surf);border-right:1px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:700px;}
+.slabel{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.drop-zone{border:2px dashed var(--border2);border-radius:var(--rl);padding:14px 8px;text-align:center;cursor:pointer;background:var(--surf2);transition:all .15s;}
+.drop-zone:hover,.drop-zone.ov{border-color:var(--accent2);background:var(--accent-light);}
+.drop-zone p{font-size:11px;color:var(--text2);line-height:1.5;}
+.drop-zone strong{color:var(--text);}
+#fi{display:none;}
+.file-ok{background:var(--green-light);border:1px solid #a0d4b0;border-radius:var(--r);padding:5px 8px;font-size:10px;color:var(--green);font-family:var(--mono);display:none;align-items:center;gap:5px;word-break:break-all;}
+.region-tabs{display:flex;gap:3px;flex-wrap:wrap;}
+.rtab{font-size:10px;padding:3px 7px;border:1px solid var(--border2);border-radius:100px;cursor:pointer;background:none;color:var(--text2);font-family:inherit;transition:all .1s;}
+.rtab:hover,.rtab.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.sg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;max-height:148px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--r);padding:4px;}
+.sc{display:flex;align-items:center;gap:3px;font-size:10px;cursor:pointer;padding:2px 3px;border-radius:3px;}
+.sc:hover{background:var(--surf2);}
+.sc input{accent-color:var(--accent);width:11px;height:11px;}
+.tog-row{display:flex;gap:8px;margin-bottom:3px;}
+.tb{font-size:10px;color:var(--accent2);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0;font-family:inherit;}
+.fy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.fyc{display:flex;align-items:center;gap:3px;font-size:10px;cursor:pointer;padding:2px 3px;border-radius:3px;}
+.fyc:hover{background:var(--surf2);}
+.fyc input{accent-color:var(--accent);width:11px;height:11px;}
+.ilabel{font-size:11px;color:var(--text2);display:block;margin-bottom:3px;}
+input[type=number]{width:100%;background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);padding:5px 8px;font-size:12px;font-family:inherit;color:var(--text);outline:none;}
+input[type=number]:focus{border-color:var(--accent2);}
+textarea{width:100%;background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);padding:5px 8px;font-size:10px;font-family:inherit;color:var(--text);outline:none;resize:vertical;min-height:52px;}
+textarea:focus{border-color:var(--accent2);}
+.run-btn{background:var(--accent);color:#fff;border:none;border-radius:var(--r);padding:9px 12px;font-size:12px;font-weight:600;cursor:pointer;width:100%;transition:background .15s;letter-spacing:.01em;}
+.run-btn:hover{background:#0f2540;}
+.run-btn:disabled{background:var(--border);cursor:not-allowed;color:var(--text3);}
+.main{flex:1;padding:14px 16px;overflow-y:auto;max-height:700px;}
+.status-bar{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:10px;color:var(--text2);font-family:var(--mono);flex-wrap:wrap;}
+.badge{padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;}
+.b-blue{background:var(--accent);color:#fff;}
+.b-green{background:var(--tag-mfg-bg);color:var(--tag-mfg);}
+.empty{text-align:center;padding:60px 16px;color:var(--text3);}
+.empty svg{margin-bottom:10px;opacity:.15;}
+.empty h2{font-size:15px;font-weight:600;color:var(--text2);margin-bottom:6px;}
+.empty p{font-size:12px;max-width:340px;margin:0 auto;color:var(--text2);line-height:1.6;}
+.results{display:flex;flex-direction:column;gap:10px;}
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:box-shadow .15s;}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.card.mfg{border-left:3px solid #1a7a48;}
+.card.other{border-left:3px solid #c89a30;}
+.ch{padding:10px 14px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);}
+.ch-l{flex:1;min-width:0;}
+.cname{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;}
+.cmeta{font-size:10px;color:var(--text2);display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.amts{text-align:right;flex-shrink:0;}
+.amt{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--accent);white-space:nowrap;}
+.amt-label{font-size:9px;color:var(--text3);font-family:var(--mono);white-space:nowrap;text-align:right;}
+.cb{padding:8px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;}
+.f{display:flex;flex-direction:column;gap:1px;}
+.fl{font-size:9px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text3);}
+.fv{font-size:11px;color:var(--text);line-height:1.5;}
+.fv a{color:var(--accent2);text-decoration:none;font-size:10px;}
+.fv a:hover{text-decoration:underline;}
+.f.wide{grid-column:1/-1;}
+.ntag{display:inline-flex;align-items:center;font-size:10px;font-family:var(--mono);padding:1px 6px;border-radius:3px;font-weight:600;}
+.ntag.mfg{background:var(--tag-mfg-bg);color:var(--tag-mfg);}
+.ntag.other{background:var(--tag-other-bg);color:var(--tag-other);}
+.sub-pill{display:inline-flex;align-items:center;background:var(--accent-light);color:var(--accent);font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:100px;font-weight:600;margin-left:2px;}
+.officers-box{margin:0 14px 10px;background:var(--amber-light);border:1px solid #e0c890;border-radius:var(--r);padding:7px 10px;}
+.olabel{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.orow{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;padding:2px 0;border-bottom:1px solid #e8d8a0;gap:8px;}
+.orow:last-child{border-bottom:none;}
+.oname{color:var(--text);font-weight:500;}
+.oamt{color:var(--amber);font-family:var(--mono);font-size:10px;white-space:nowrap;}
+.rbadge{font-family:var(--mono);font-size:9px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surf2);color:var(--text2);flex-shrink:0;margin-top:2px;}
+.card.mfg .rbadge{background:var(--tag-mfg-bg);color:var(--tag-mfg);}
+.err{background:var(--red-light);border:1px solid #e8b0b0;border-radius:var(--r);padding:7px 10px;font-size:11px;color:var(--red);font-family:var(--mono);margin-bottom:10px;display:none;}
+.footer{padding:8px 20px;border-top:1px solid var(--border);background:var(--surf);font-size:10px;color:var(--text3);text-align:right;}
+.search-bar{padding:10px 16px 0;display:flex;align-items:center;gap:8px;}
+.search-wrap{position:relative;flex:1;max-width:360px;}
+.search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.35;pointer-events:none;}
+#company-search{width:100%;background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);padding:6px 10px 6px 30px;font-size:12px;font-family:inherit;color:var(--text);outline:none;}
+#company-search:focus{border-color:var(--accent2);}
+#search-count{font-size:10px;color:var(--text3);font-family:var(--mono);white-space:nowrap;}
+</style>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-brand">
+      <div class="hdr-title">Defense Subcontractor Discovery</div>
+      <div class="hdr-sub">Powered by USASpending.gov public data</div>
+    </div>
+  </div>
+  <div class="hdr-tagline">Surface active defense subcontractors in your region — find manufacturers to connect with, support, and grow.</div>
+</div>
+
+<div class="howto-bar">
+  <button class="howto-toggle" id="howto-btn">
+    <span>📋 How to download your data from USASpending.gov</span>
+    <span id="howto-arrow">▼</span>
+  </button>
+  <div class="howto-body" id="howto-body">
+    <div class="howto-steps">
+      <div class="howto-step">
+        <div class="step-num">1</div>
+        <div class="step-text">Go to <a href="https://www.usaspending.gov/search" target="_blank" rel="noopener">usaspending.gov/search</a></div>
+      </div>
+      <div class="howto-step">
+        <div class="step-num">2</div>
+        <div class="step-text">Click <strong>Subawards</strong> in the top right to switch from prime awards to subaward data</div>
+      </div>
+      <div class="howto-step">
+        <div class="step-num">3</div>
+        <div class="step-text">Apply filters — at minimum, add a <strong>NAICS code</strong> and one other filter (e.g. place of performance state). The Download button may be greyed out without multiple filters applied.</div>
+      </div>
+      <div class="howto-step">
+        <div class="step-num">4</div>
+        <div class="step-text">Click <strong>Download</strong> in the top right, then select <strong>Transaction → Everything</strong></div>
+      </div>
+      <div class="howto-step">
+        <div class="step-num">5</div>
+        <div class="step-text">Wait a few minutes for the download to appear in your <strong>Downloads folder</strong> (no email — downloads directly)</div>
+      </div>
+      <div class="howto-step">
+        <div class="step-num">6</div>
+        <div class="step-text"><strong>Unzip</strong> the file, then drag and drop the CSV/TSV into this tool</div>
+      </div>
+    </div>
+    <div class="howto-note">💡 Tip: Filter by NAICS codes 331–337 to focus on manufacturing subcontractors. Use this tool's state and fiscal year filters to further narrow results after upload.</div>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="sidebar">
+  <div>
+    <div class="slabel">Data Source</div>
+    <div class="drop-zone" id="dz">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:6px;opacity:.35;display:block;margin-left:auto;margin-right:auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      <p><strong>Drop your CSV/TSV here</strong><br>or click to browse</p>
+    </div>
+    <input type="file" id="fi" accept=".csv,.tsv,.txt">
+    <div class="file-ok" id="fok">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="fn">file.csv</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="slabel">States</div>
+    <div class="region-tabs" id="rtabs">
+      <button class="rtab on" data-r="all">All</button>
+      <button class="rtab" data-r="mw">Midwest</button>
+      <button class="rtab" data-r="s">South</button>
+      <button class="rtab" data-r="ne">NE</button>
+      <button class="rtab" data-r="w">West</button>
+    </div>
+    <div class="tog-row" style="margin-top:5px;">
+      <button class="tb" id="sa">Select all</button>
+      <button class="tb" id="sn">None</button>
+    </div>
+    <div class="sg" id="sg"></div>
+  </div>
+
+  <div>
+    <div class="slabel">Fiscal Year</div>
+    <div class="tog-row">
+      <button class="tb" id="fya">All</button>
+      <button class="tb" id="fyn">None</button>
+    </div>
+    <div class="fy-grid" id="fyg"><div style="font-size:10px;color:var(--text3);padding:4px;">Load data first</div></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div class="slabel">Filters</div>
+    <div><label class="ilabel">Min subaward amount ($)</label><input type="number" id="mina" value="25000" step="5000"></div>
+    <div><label class="ilabel">Max companies shown</label><input type="number" id="maxr" value="50" min="1" max="500"></div>
+  </div>
+
+  <div>
+    <div class="slabel">Exclude Companies</div>
+    <textarea id="excl" placeholder="Lockheed Martin&#10;Raytheon&#10;Boeing&#10;General Dynamics"></textarea>
+  </div>
+
+  <button class="run-btn" id="run" disabled>Find Subcontractors</button>
+</aside>
+
+<div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+  <div class="search-bar">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="company-search" placeholder="Search company name…">
+    </div>
+    <span id="search-count"></span>
+  </div>
+  <main class="main">
+    <div class="err" id="err"></div>
+    <div class="status-bar" id="sb" style="display:none;">
+      <span class="badge b-blue" id="tc">0</span>
+      <span class="badge b-green" id="mc">0 manufacturing</span>
+      <span id="st"></span>
+    </div>
+    <div id="rc">
+      <div class="empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg>
+        <h2>Ready to discover manufacturers</h2>
+        <p>Follow the steps above to download your USASpending data, then drop the file here and click <strong>Find Subcontractors</strong>.</p>
+      </div>
+    </div>
+  </main>
+  <div class="footer">Built by Ryan Hagelin</div>
+</div>
+</div>
+
+<script>
+const REGIONS={
+  mw:['IL','IN','IA','KS','MI','MN','MO','NE','ND','OH','SD','WI'],
+  s:['AL','AR','FL','GA','KY','LA','MD','MS','NC','OK','SC','TN','TX','VA','WV','DC'],
+  ne:['CT','DE','ME','MA','NH','NJ','NY','PA','RI','VT'],
+  w:['AK','AZ','CA','CO','HI','ID','MT','NV','NM','OR','UT','WA','WY'],
+};
+const ALL_STATES=['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','DC'];
+const MFG=['331','332','333','334','335','336','337'];
+
+const C={
+  name:'subawardee_name',city:'subawardee_city_name',state:'subawardee_state_code',
+  subamt:'subaward_amount',primeamt:'prime_award_amount',prime:'prime_awardee_name',
+  naics:'prime_award_naics_code',naicsd:'prime_award_naics_description',
+  subdesc:'subaward_description',primedesc:'prime_award_base_transaction_description',
+  subdate:'subaward_action_date',permalink:'usaspending_permalink',
+  o1n:'subawardee_highly_compensated_officer_1_name',o1a:'subawardee_highly_compensated_officer_1_amount',
+  o2n:'subawardee_highly_compensated_officer_2_name',o2a:'subawardee_highly_compensated_officer_2_amount',
+  o3n:'subawardee_highly_compensated_officer_3_name',o3a:'subawardee_highly_compensated_officer_3_amount',
+  o4n:'subawardee_highly_compensated_officer_4_name',o4a:'subawardee_highly_compensated_officer_4_amount',
+  o5n:'subawardee_highly_compensated_officer_5_name',o5a:'subawardee_highly_compensated_officer_5_amount',
+};
+
+let rawRows=[];
+
+function detectSep(l){return(l.match(/\t/g)||[]).length>(l.match(/,/g)||[]).length?'\t':',';}
+function parseFile(text){
+  const lines=text.split(/\r?\n/).filter(l=>l.trim());
+  if(!lines.length)return{rows:[]};
+  const sep=detectSep(lines[0]);
+  const headers=lines[0].split(sep).map(h=>h.trim().replace(/^\uFEFF/,''));
+  const rows=[];
+  for(let i=1;i<lines.length;i++){
+    const v=sep==='\t'?lines[i].split('\t').map(x=>x.trim()):splitCSV(lines[i]);
+    if(!v.length||v.every(x=>!x.trim()))continue;
+    const o={};headers.forEach((h,j)=>o[h]=v[j]||'');rows.push(o);
+  }
+  return{rows};
+}
+function splitCSV(line){
+  const r=[];let cur='',q=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++;}else q=!q;}
+    else if(c===','&&!q){r.push(cur.trim());cur='';}
+    else cur+=c;
+  }
+  r.push(cur.trim());return r;
+}
+function g(row,col){return col?(row[col]||'').trim():'';}
+function isMfg(n){if(!n)return false;const c=String(n).replace(/\D/g,'');return MFG.some(p=>c.startsWith(p));}
+function cleanAmt(v){if(!v)return 0;const n=parseFloat(String(v).replace(/[$,\s]/g,''));return isNaN(n)?0:n;}
+function fmt(n){if(!n||n===0)return'—';if(n>=1e6)return'$'+(n/1e6).toFixed(2)+'M';if(n>=1000)return'$'+Math.round(n).toLocaleString();return'$'+Math.round(n);}
+function fyFrom(d){if(!d)return null;const dt=new Date(d);if(isNaN(dt))return null;const m=dt.getMonth()+1,y=dt.getFullYear();return m>=10?y+1:y;}
+function showErr(m){const e=document.getElementById('err');e.textContent=m;e.style.display='block';}
+
+function analyze(){
+  document.getElementById('err').style.display='none';
+  document.getElementById('company-search').value='';
+  document.getElementById('search-count').textContent='';
+  if(!rawRows.length){showErr('No data loaded.');return;}
+  const states=Array.from(document.querySelectorAll('.scb:checked')).map(c=>c.value);
+  if(!states.length){showErr('Select at least one state.');return;}
+  const selFY=Array.from(document.querySelectorAll('.fyc-cb:checked')).map(c=>parseInt(c.value));
+  const minA=parseFloat(document.getElementById('mina').value)||0;
+  const maxR=parseInt(document.getElementById('maxr').value)||50;
+  const excl=document.getElementById('excl').value.split('\n').map(s=>s.trim().toLowerCase()).filter(Boolean);
+
+  const filtered=rawRows.filter(r=>{
+    const st=g(r,C.state).toUpperCase().substring(0,2);
+    if(!states.includes(st))return false;
+    const cn=g(r,C.name).toLowerCase();
+    if(excl.some(e=>cn.includes(e)))return false;
+    if(selFY.length){const fy=fyFrom(g(r,C.subdate));if(!fy||!selFY.includes(fy))return false;}
+    return true;
+  });
+
+  const companyMap=new Map();
+  filtered.forEach(r=>{
+    const key=g(r,C.name);if(!key)return;
+    if(!companyMap.has(key)){
+      companyMap.set(key,{
+        company:key,city:g(r,C.city),state:g(r,C.state).toUpperCase().substring(0,2),
+        totalSubAmt:0,primes:new Set(),
+        naics:g(r,C.naics).replace(/\D/g,''),naicsd:g(r,C.naicsd),
+        permalinks:[],mostRecentDate:'',
+        subdesc:g(r,C.subdesc),primedesc:g(r,C.primedesc),
+        officers:[],subawardCount:0,
+      });
+    }
+    const co=companyMap.get(key);
+    co.totalSubAmt+=cleanAmt(r[C.subamt]);
+    co.subawardCount++;
+    const prime=g(r,C.prime);if(prime)co.primes.add(prime);
+    const link=g(r,C.permalink);if(link&&!co.permalinks.includes(link))co.permalinks.push(link);
+    const dt=g(r,C.subdate);if(dt&&(!co.mostRecentDate||dt>co.mostRecentDate))co.mostRecentDate=dt;
+    if(!co.officers.length){
+      [[C.o1n,C.o1a],[C.o2n,C.o2a],[C.o3n,C.o3a],[C.o4n,C.o4a],[C.o5n,C.o5a]].forEach(([nc,ac])=>{
+        const nm=g(r,nc),am=ac?cleanAmt(r[ac]):0;if(nm)co.officers.push({name:nm,amt:am});
+      });
+    }
+  });
+
+  let companies=Array.from(companyMap.values()).filter(co=>co.totalSubAmt>=minA);
+  companies.sort((a,b)=>{
+    const am=isMfg(a.naics),bm=isMfg(b.naics);
+    if(am&&!bm)return-1;if(!am&&bm)return 1;
+    return b.totalSubAmt-a.totalSubAmt;
+  });
+  companies=companies.slice(0,maxR);
+
+  const withRank=companies.map((co,i)=>({...co,rank:i+1,mfg:isMfg(co.naics),primesArr:[...co.primes]}));
+  const mg=withRank.filter(c=>c.mfg).length;
+
+  document.getElementById('sb').style.display='flex';
+  document.getElementById('tc').textContent=`${withRank.length} compan${withRank.length!==1?'ies':'y'}`;
+  document.getElementById('mc').textContent=`${mg} manufacturing`;
+  document.getElementById('st').textContent=`· from ${rawRows.length.toLocaleString()} subaward records`;
+  render(withRank);
+}
+
+function render(cos){
+  if(!cos.length){document.getElementById('rc').innerHTML='<div class="empty"><h2>No results found</h2><p>Try selecting more states, adjusting the fiscal year, or lowering the minimum award amount.</p></div>';return;}
+  document.getElementById('rc').innerHTML='<div class="results">'+cos.map(co=>{
+    const mc=co.mfg?'mfg':'other',nt=co.mfg?'mfg':'other',nl=co.mfg?'⬡ Manufacturing':'○ Other';
+    const fyHtml=co.mostRecentDate?`<span>FY${fyFrom(co.mostRecentDate)||'—'}</span>`:'';
+    const subCountPill=co.subawardCount>1?`<span class="sub-pill">${co.subawardCount} contracts</span>`:'';
+    const primesDisplay=co.primesArr.map(p=>p.length>40?p.substring(0,40)+'…':p).join(' · ')||'—';
+    const nd=co.naics?(co.naics+(co.naicsd?' — '+co.naicsd.substring(0,40):'')):'—';
+    const sd=co.subdesc?(co.subdesc.length>200?co.subdesc.substring(0,200)+'...':co.subdesc):'—';
+    const pd=co.primedesc?(co.primedesc.length>200?co.primedesc.substring(0,200)+'...':co.primedesc):'—';
+    const linkHtml=co.permalinks.length?co.permalinks.map((l,i)=>`<a href="${l}" target="_blank" rel="noopener">↗ View on USASpending${co.permalinks.length>1?' '+(i+1):''}</a>`).join('&nbsp;&nbsp;'):'—';
+    const officersHtml=co.officers.length?`<div class="officers-box"><div class="olabel">Highly Compensated Officers</div>${co.officers.map(o=>`<div class="orow"><span class="oname">${o.name}</span><span class="oamt">${o.amt?fmt(o.amt):'—'}</span></div>`).join('')}</div>`:'';
+    return`<div class="card ${mc}">
+      <div class="ch">
+        <div class="rbadge">${co.rank}</div>
+        <div class="ch-l">
+          <div class="cname" title="${co.company}">${co.company}</div>
+          <div class="cmeta">
+            <span>${co.city||'—'}, ${co.state||'—'}</span><span>·</span>
+            <span class="ntag ${nt}">${nl}</span>
+            ${fyHtml}${subCountPill}
+          </div>
+        </div>
+        <div class="amts">
+          <div class="amt">${fmt(co.totalSubAmt)}</div>
+          <div class="amt-label">${co.subawardCount>1?'total across '+co.subawardCount+' contracts':'subaward value'}</div>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="f wide"><div class="fl">Prime Contractor${co.primesArr.length>1?'s':''}</div><div class="fv">${primesDisplay}</div></div>
+        <div class="f"><div class="fl">Most Recent Award</div><div class="fv">${co.mostRecentDate||'—'}</div></div>
+        <div class="f"><div class="fl">NAICS Code</div><div class="fv">${nd}</div></div>
+        <div class="f wide"><div class="fl">Contract Description</div><div class="fv">${pd}</div></div>
+        <div class="f wide"><div class="fl">Subaward Scope</div><div class="fv">${sd}</div></div>
+        <div class="f wide"><div class="fl">Source</div><div class="fv">${linkHtml}</div></div>
+      </div>
+      ${officersHtml}
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function buildFY(){
+  const fys=new Set();
+  rawRows.forEach(r=>{const fy=fyFrom((r['subaward_action_date']||'').trim());if(fy)fys.add(fy);});
+  const sorted=[...fys].sort((a,b)=>b-a);
+  const fg=document.getElementById('fyg');fg.innerHTML='';
+  if(!sorted.length){fg.innerHTML='<div style="font-size:10px;color:var(--text3);padding:4px;">No dates found</div>';return;}
+  sorted.forEach(fy=>{
+    const l=document.createElement('label');l.className='fyc';
+    l.innerHTML=`<input type="checkbox" class="fyc-cb" value="${fy}" checked> FY${fy}`;
+    fg.appendChild(l);
+  });
+}
+
+function loadFile(file){
+  if(!file)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    const{rows}=parseFile(e.target.result);
+    rawRows=rows;
+    document.getElementById('fok').style.display='flex';
+    document.getElementById('fn').textContent=`${file.name} (${rows.length.toLocaleString()} rows)`;
+    document.getElementById('run').disabled=false;
+    document.getElementById('err').style.display='none';
+    buildFY();
+  };
+  rd.readAsText(file);
+}
+
+const dz=document.getElementById('dz');
+dz.addEventListener('click',()=>document.getElementById('fi').click());
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('ov');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('ov'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('ov');loadFile(e.dataTransfer.files[0]);});
+document.getElementById('fi').addEventListener('change',e=>loadFile(e.target.files[0]));
+document.getElementById('run').addEventListener('click',analyze);
+document.getElementById('howto-btn').addEventListener('click',()=>{
+  const body=document.getElementById('howto-body');
+  const arrow=document.getElementById('howto-arrow');
+  body.classList.toggle('open');
+  arrow.textContent=body.classList.contains('open')?'▲':'▼';
+});
+
+const sg=document.getElementById('sg');
+ALL_STATES.forEach(s=>{
+  const l=document.createElement('label');l.className='sc';
+  l.innerHTML=`<input type="checkbox" class="scb" value="${s}" checked> ${s}`;
+  sg.appendChild(l);
+});
+document.getElementById('sa').addEventListener('click',()=>document.querySelectorAll('.scb').forEach(c=>c.checked=true));
+document.getElementById('sn').addEventListener('click',()=>document.querySelectorAll('.scb').forEach(c=>c.checked=false));
+document.getElementById('fya').addEventListener('click',()=>document.querySelectorAll('.fyc-cb').forEach(c=>c.checked=true));
+document.getElementById('fyn').addEventListener('click',()=>document.querySelectorAll('.fyc-cb').forEach(c=>c.checked=false));
+document.getElementById('company-search').addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  const cards=document.querySelectorAll('#rc .card');
+  let visible=0;
+  cards.forEach(card=>{
+    const name=(card.querySelector('.cname')||{}).textContent||'';
+    const show=!q||name.toLowerCase().includes(q);
+    card.style.display=show?'':'none';
+    if(show)visible++;
+  });
+  const total=cards.length;
+  const sc=document.getElementById('search-count');
+  sc.textContent=q&&total?`${visible} of ${total} shown`:'';
+});
+
+document.getElementById('rtabs').addEventListener('click',e=>{
+  const btn=e.target.closest('.rtab');if(!btn)return;
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const r=btn.dataset.r;
+  if(r==='all')document.querySelectorAll('.scb').forEach(c=>c.checked=true);
+  else{const codes=REGIONS[r]||[];document.querySelectorAll('.scb').forEach(c=>c.checked=codes.includes(c.value));}
+});
+</script>
